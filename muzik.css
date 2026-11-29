@@ -34,3 +34,4 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:11px;heigh
 #pl.tuck:not(.show):not(.open):not(.drag):not(.peek){transform:translateX(var(--tx,calc(100% - 34px)));opacity:.72}
 #pl.tuck.show,#pl.tuck.open,#pl.tuck.drag{transition-delay:0s}
 #pl.tuck::after{content:'';position:absolute;top:-26px;bottom:-26px;left:-26px;right:-60px;z-index:-1}
+:focus-visible{outline:2px solid #e8b84b;outline-offset:2px}
