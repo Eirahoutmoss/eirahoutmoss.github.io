@@ -83,7 +83,7 @@ function go(){
  function save(){put('qtur',Q)}
  function parse(str){return String(str||'').split(',').map(function(z){var a=z.split(':');return[a[0],a.slice(1).join(':')]}).filter(function(z){return(z[0]==='p'&&PK[z[1]])||(z[0]==='b'&&BK[z[1]])||(z[0]==='u'&&PAGES.some(function(p){return p[0]===z[1]}))})}
  function enc(st){return st.map(function(z){return z[0]+':'+z[1]}).join(',')}
- var hc=/[#&]c=([^&]+)/.exec(location.hash);
+ var hc=/[#&?]c=([^&]+)/.exec(location.hash+'&'+location.search.replace(/^\?/,''));
  if(hc){var sh=parse(decodeURIComponent(hc[1]));if(sh.length)TOURS.push({id:'paylasilan',n:T('Paylaşılan tur','Shared tour'),d:T('Bağlantıyla gelen tur.','A tour that came with the link.'),t:T('paylaşım','shared'),s:function(){return sh}})}
  if(Q.custom.length)TOURS.push({id:'kendi',n:T('Kendi turun','Your tour'),d:T('Seçtiğin duraklar.','The stops you picked.'),t:T('sana özel','yours'),s:function(){return parse(enc(Q.custom))}});
  function list(){
@@ -135,7 +135,7 @@ function go(){
  $('pku').addEventListener('click',function(e){var li=e.target.closest('li');if(!li)return;var a=li.getAttribute('data-k').split(':');if(draft.length<24)draft.push([a[0],a.slice(1).join(':')]);pkRender()});
  $('pks').addEventListener('click',function(e){var b=e.target.closest('b[data-j]');if(!b)return;draft.splice(+b.getAttribute('data-j'),1);pkRender()});
  $('pkgo').onclick=function(){if(!draft.length)return;Q.custom=draft.slice();delete Q.pos.kendi;delete Q.done.kendi;save();var t={id:'kendi',n:T('Kendi turun','Your tour'),d:'',t:'',s:function(){return parse(enc(Q.custom))}};TOURS=TOURS.filter(function(x){return x.id!=='kendi'});TOURS.push(t);start(t,0)};
- $('pkcp').onclick=function(){if(!draft.length)return;var u=location.origin+location.pathname+'?solo=1#c='+encodeURIComponent(enc(draft)),b=$('pkcp');try{navigator.clipboard.writeText(u).then(function(){b.textContent=T('Kopyalandı','Copied')},function(){prompt(T('Bağlantı:','Link:'),u)})}catch(e){prompt(T('Bağlantı:','Link:'),u)}};
+ $('pkcp').onclick=function(){if(!draft.length)return;var u=location.origin+location.pathname.replace(/vitrin\/[^\/]*$/,'')+'?p='+encodeURIComponent('vitrin/tur.html?c='+encodeURIComponent(enc(draft))),b=$('pkcp');try{navigator.clipboard.writeText(u).then(function(){b.textContent=T('Kopyalandı','Copied')},function(){prompt(T('Bağlantı:','Link:'),u)})}catch(e){prompt(T('Bağlantı:','Link:'),u)}};
  $('pkx').onclick=function(){$('pk').style.display='none';$('tg').style.display='grid'};
  $('tg').addEventListener('click',function(e){var b=e.target.closest('.tc');if(!b)return;var id=b.getAttribute('data-id');
   if(id==='__new'){$('tg').style.display='none';$('pk').style.display='block';draft=Q.custom.slice();pkRender();$('pki').focus();return}
@@ -144,4 +144,4 @@ function go(){
  if(hc){var tt=TOURS.filter(function(x){return x.id==='paylasilan'})[0];if(tt)start(tt,0)}
 }
 })();
-</script><script src="efekt.js?v=ede328ac7c" defer></script><script src="derin.js?v=ede328ac7c" defer></script></body></html>
+</script><script src="efekt.js?v=389c51369c" defer></script><script src="derin.js?v=389c51369c" defer></script></body></html>
