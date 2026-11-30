@@ -125,7 +125,7 @@ var css='#qyg{position:fixed;inset:0;z-index:900;display:flex;align-items:center
 +'#qyg .b{max-width:760px;width:100%;text-align:center;color:#d8c9a8;font-family:Georgia,serif}'
 +'#qyg h2{font-weight:400;font-size:clamp(1.4rem,3.4vw,2.1rem);color:#e8b84b;letter-spacing:.06em;margin-bottom:.6rem}'
 +'#qyg p{color:#8f8570;margin-bottom:2rem}'
-+'#qyg .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem}'
++'#qyg .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem}'
 +'#qyg button.n{font:inherit;color:#e6dbc2;background:#0e0c14;border:1px solid #6b5d4288;padding:1.1rem 1rem;cursor:pointer;text-align:left}'
 +'#qyg button.n b{display:block;color:#e8b84b;font-weight:400;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;margin-bottom:.4rem}'
 +'#qyg button.n:hover,#qyg button.n:focus-visible{border-color:#e8b84b;background:#1a1610}'
@@ -172,5 +172,67 @@ function panel(){
   var r=D.getElementById('qyr');if(r)r.addEventListener('click',function(){Y={kitap:[]};put('qyol',Y);location.reload()});
 }
 panel();
-if(!Y.niyet&&!Y.atla&&!/#/.test(location.hash)&&!/[?&]nogate/.test(location.search))setTimeout(gate,900);
+D.addEventListener('qyol',function(){Y=get('qyol')||{kitap:[]};if(!Y.kitap)Y.kitap=[];panel()});
+})();
+
+/* Ortam katmanı (vinyet + ince gren) ve komut paleti (Ctrl/⌘+K veya "/"). Veri: ../tv/veri.js (gezegen, galaksi, kitap) — yeni kanon üretmez. */
+(function(){
+'use strict';
+var D=document,W=window,EN=false,RM=false,LOW=false;
+try{EN=localStorage.getItem('qlang')==='en'}catch(e){}
+try{RM=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+LOW=(navigator.hardwareConcurrency||8)<=2||(navigator.deviceMemory||8)<=2;
+var T=function(a,b){return EN?b:a};
+var css='.qvg{position:fixed;inset:0;pointer-events:none;z-index:80;background:radial-gradient(ellipse at center,transparent 58%,rgba(0,0,0,.55) 100%)}'
++'.qgr{position:fixed;inset:0;pointer-events:none;z-index:81;opacity:.05;mix-blend-mode:overlay;background:url("data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'220\' height=\'220\'><filter id=\'n\'><feTurbulence type=\'fractalNoise\' baseFrequency=\'.9\' numOctaves=\'3\' stitchTiles=\'stitch\'/></filter><rect width=\'100%\' height=\'100%\' filter=\'url(%23n)\'/></svg>")}'
++'#qpb{position:fixed;right:14px;top:12px;z-index:700;font:.62rem/1 Georgia,serif;letter-spacing:.26em;text-transform:uppercase;color:#8f8570;background:#05050a99;border:1px solid #6b5d4255;padding:.55rem .8rem;cursor:pointer;opacity:.75;transition:.4s}#qpb:hover,#qpb:focus-visible{opacity:1;color:#e8b84b;border-color:#e8b84b88}'
++'#qpl{position:fixed;inset:0;z-index:950;background:#05050acc;backdrop-filter:blur(8px);display:none;align-items:flex-start;justify-content:center;padding:14vh 5vw}#qpl.on{display:flex}'
++'#qpl .b{width:min(640px,100%);background:#0b0a10;border:1px solid #6b5d4299;box-shadow:0 30px 90px #000;font-family:Georgia,serif;color:#d8c9a8}'
++'#qpl input{width:100%;background:none;border:0;border-bottom:1px solid #6b5d4255;color:#f2ead8;font:inherit;font-size:1.15rem;padding:1.1rem 1.3rem;outline:none}'
++'#qpl ul{list-style:none;margin:0;padding:.4rem 0;max-height:46vh;overflow:auto}'
++'#qpl li{padding:.65rem 1.3rem;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;font-size:1rem}#qpl li small{color:#8f8570;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;align-self:center}'
++'#qpl li.s{background:#1a1610;color:#fff;box-shadow:inset 2px 0 #e8b84b}#qpl .h{padding:.6rem 1.3rem;font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:#6b5d42;border-top:1px solid #6b5d4233}'
++'@media(max-width:700px){#qpb{top:auto;bottom:12px;right:12px}}';
+var st=D.createElement('style');st.textContent=css;D.head.appendChild(st);
+function add(c){var d=D.createElement('div');d.className=c;d.setAttribute('aria-hidden','true');D.body.appendChild(d)}
+add('qvg');if(!LOW)add('qgr');
+/* ---- palet ---- */
+var fold=function(s){return String(s||'').toLocaleLowerCase('tr').replace(/ı/g,'i').replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ö/g,'o').replace(/ç/g,'c').replace(/[âäà]/g,'a').replace(/[îï]/g,'i').replace(/û/g,'u')};
+var PAGES=[['index.html','Vitrin','Showcase'],['zaman.html','Evren Zaman Çizgisi','Universe timeline'],['frekans.html','Titreşim ve Şekil','Vibration and form'],['kavramlar.html','Kavramlar','Concepts'],['atlas.html','Atlas','Atlas'],['yapimcilar.html','Yapımcılar ve Senaristler','Producers and writers']];
+var IDX=null,loading=false,box,inp,ul,sel=0,cur=[];
+function build(){var X=[],i;
+  PAGES.forEach(function(p){X.push({t:T(p[1],p[2]),k:T('sayfa','page'),u:p[0]})});
+  X.push({t:T('Galaksi Haritası','Galaxy map'),k:T('harita','map'),u:'../galaksi/index.html'});
+  X.push({t:T('Rastgele bir dünyaya git','Go to a random world'),k:T('keşif','discover'),u:'#rnd'});
+  var V=W.TV;if(V){
+   V.k.forEach(function(b){X.push({t:b.t,k:T('kitap','book'),u:'kitap-'+b.id+'.html',e:(b.tags||[]).join(' ')})});
+   V.g.forEach(function(g){X.push({t:g[1],k:T('galaksi','galaxy'),u:'../galaksi/index.html'})});
+   V.p.forEach(function(p){X.push({t:p[1],k:p[0]==='araf'||p[0]==='cherqa'?T('eşik','threshold'):T('dünya','world'),u:'../galaksi/index.html?planet='+encodeURIComponent(p[0]),e:p[2]})})}
+  X.forEach(function(x){x.f=fold(x.t);x.fe=fold(x.e||'')});IDX=X}
+function rank(q){q=fold(q.trim());var R=[],i;
+  if(!q){var rc=[];try{rc=JSON.parse(localStorage.getItem('qpal')||'[]')}catch(e){}
+    for(i=0;i<rc.length;i++)for(var j=0;j<IDX.length;j++)if(IDX[j].u===rc[i])R.push(IDX[j]);
+    for(i=0;i<IDX.length&&R.length<8;i++)if(IDX[i].k===T('sayfa','page')&&R.indexOf(IDX[i])<0)R.push(IDX[i]);return R.slice(0,8)}
+  IDX.forEach(function(x){var s=0;if(x.f===q)s=100;else if(x.f.indexOf(q)===0)s=80;else if((' '+x.f).indexOf(' '+q)>=0)s=60;else if(x.f.indexOf(q)>=0)s=40;else if(x.fe.indexOf(q)>=0)s=15;else{var p=0,k;for(k=0;k<x.f.length&&p<q.length;k++)if(x.f[k]===q[p])p++;if(p===q.length&&q.length>2)s=8}
+    if(s)R.push({x:x,s:s-x.f.length*.01})});
+  R.sort(function(a,b){return b.s-a.s});return R.slice(0,8).map(function(r){return r.x})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})}
+function render(){cur=rank(inp.value);if(sel>=cur.length)sel=0;ul.innerHTML=cur.map(function(x,i){return'<li role="option" data-i="'+i+'" class="'+(i===sel?'s':'')+'"><span>'+esc(x.t)+'</span><small>'+esc(x.k)+'</small></li>'}).join('')||'<li><span style="color:#8f8570">'+T('Sonuç yok','No results')+'</span></li>'}
+function go(x){if(!x)return;try{var rc=JSON.parse(localStorage.getItem('qpal')||'[]').filter(function(u){return u!==x.u});rc.unshift(x.u);localStorage.setItem('qpal',JSON.stringify(rc.slice(0,5)))}catch(e){}
+  close();if(x.u==='#rnd'){var P=(W.TV&&W.TV.p||[]).filter(function(p){return p[0]!=='araf'&&p[0]!=='cherqa'});if(P.length)location.href='../galaksi/index.html?planet='+encodeURIComponent(P[Math.floor(Math.random()*P.length)][0]);return}
+  location.href=x.u}
+function open(){if(!box){box=D.createElement('div');box.id='qpl';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label',T('Ara ve git','Search and go'));
+   box.innerHTML='<div class="b"><input type="text" autocomplete="off" spellcheck="false" aria-label="'+T('Ara','Search')+'" placeholder="'+T('Gezegen, galaksi, kitap veya sayfa ara…','Search planets, galaxies, books or pages…')+'"><ul role="listbox"></ul><div class="h">'+T('↑↓ seç · Enter git · Esc kapat','↑↓ choose · Enter go · Esc close')+'</div></div>';
+   D.body.appendChild(box);inp=box.querySelector('input');ul=box.querySelector('ul');
+   inp.addEventListener('input',function(){sel=0;render()});
+   inp.addEventListener('keydown',function(e){if(e.key==='ArrowDown'){e.preventDefault();sel=Math.min(cur.length-1,sel+1);render()}else if(e.key==='ArrowUp'){e.preventDefault();sel=Math.max(0,sel-1);render()}else if(e.key==='Enter'){e.preventDefault();go(cur[sel])}else if(e.key==='Escape'){close()}e.stopPropagation()});
+   ul.addEventListener('click',function(e){var li=e.target.closest&&e.target.closest('li[data-i]');if(li)go(cur[+li.getAttribute('data-i')])});
+   box.addEventListener('mousedown',function(e){if(e.target===box)close()})}
+  function show(){if(!IDX)build();box.classList.add('on');inp.value='';sel=0;render();inp.focus()}
+  if(W.TV||loading){show();return}
+  loading=true;var s=D.createElement('script');s.src='../tv/veri.js';s.onload=s.onerror=function(){loading=false;show()};D.head.appendChild(s)}
+function close(){if(box)box.classList.remove('on')}
+D.addEventListener('keydown',function(e){var tg=e.target&&e.target.tagName,ed=/INPUT|TEXTAREA|SELECT/.test(tg||'')||(e.target&&e.target.isContentEditable);
+  if((e.key==='k'||e.key==='K')&&(e.ctrlKey||e.metaKey)){e.preventDefault();open()}else if(e.key==='/'&&!ed&&!e.ctrlKey&&!e.metaKey){e.preventDefault();open()}});
+var b=D.createElement('button');b.id='qpb';b.type='button';b.setAttribute('aria-label',T('Ara (Ctrl K)','Search (Ctrl K)'));b.textContent=T('Ara · Ctrl K','Search · Ctrl K');b.onclick=open;D.body.appendChild(b);
 })();
