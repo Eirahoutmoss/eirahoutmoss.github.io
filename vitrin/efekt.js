@@ -96,3 +96,81 @@ if(cta&&D.getElementById('sky')){
     if(W.QUL)go();else{var s=D.createElement('script');s.src='../galaksi/data.js';s.onload=go;D.head.appendChild(s)}};
 }
 })();
+
+/* Yolculuk katmanı — niyet kapısı, "Devam et" şeridi, ilerleme (iz) göstergesi. Yalnızca bu tarayıcıda (localStorage 'qyol'); sunucuya hiçbir şey gitmez.
+   Kanon iddiası taşımaz: yalnızca mevcut sayfalara yol gösterir. */
+(function(){
+'use strict';
+var D=document,EN=false,path=(location.pathname.split('/').pop()||'index.html');
+try{EN=localStorage.getItem('qlang')==='en'}catch(e){}
+var T=function(a,b){return EN?b:a};
+function get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+function put(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var Y=get('qyol')||{};if(!Y.kitap||!Y.kitap.push)Y.kitap=[];
+/* kayıt: kitap ve konu sayfaları */
+var isBook=/^kitap-/.test(path),isTopic=/^(frekans|kavramlar|zaman)\.html$/.test(path);
+if(isBook||isTopic){
+  var id=path.replace(/^kitap-|\.html$/g,'');if(isBook&&Y.kitap.indexOf(id)<0)Y.kitap.push(id);
+  Y.son={u:path,t:(D.title||path).replace(/\s*[·|—-]\s*Qul Efsaneleri.*$/i,''),at:Date.now()};put('qyol',Y);
+}
+if(path!=='index.html'||!D.getElementById('kitaplar'))return;
+/* ---- ana sayfa ---- */
+var NIYET=[
+ {k:'okur',a:T('Okur','Reader'),d:T('Hikâyeyi okumak istiyorum','I want to read the story'),u:'#kitaplar'},
+ {k:'gezgin',a:T('Gezgin','Traveller'),d:T('Haritada gezmek istiyorum','I want to explore the map'),u:'../galaksi/index.html'},
+ {k:'bilim',a:T('Bilimsever','Science lover'),d:T('Olayın ardını görmek istiyorum','I want to see what lies behind events'),u:'frekans.html'},
+ {k:'avci',a:T('Hikâye Avcısı','Story hunter'),d:T('Kavramların izini sürmek istiyorum','I want to follow the concepts'),u:'kavramlar.html'}
+];
+var css='#qyg{position:fixed;inset:0;z-index:900;display:flex;align-items:center;justify-content:center;background:#05050aee;backdrop-filter:blur(6px);padding:5vh 6vw;overflow:auto}'
++'#qyg .b{max-width:760px;width:100%;text-align:center;color:#d8c9a8;font-family:Georgia,serif}'
++'#qyg h2{font-weight:400;font-size:clamp(1.4rem,3.4vw,2.1rem);color:#e8b84b;letter-spacing:.06em;margin-bottom:.6rem}'
++'#qyg p{color:#8f8570;margin-bottom:2rem}'
++'#qyg .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem}'
++'#qyg button.n{font:inherit;color:#e6dbc2;background:#0e0c14;border:1px solid #6b5d4288;padding:1.1rem 1rem;cursor:pointer;text-align:left}'
++'#qyg button.n b{display:block;color:#e8b84b;font-weight:400;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;margin-bottom:.4rem}'
++'#qyg button.n:hover,#qyg button.n:focus-visible{border-color:#e8b84b;background:#1a1610}'
++'#qyg button.s{margin-top:1.8rem;background:none;border:0;color:#8f8570;font:inherit;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;text-decoration:underline}'
++'#yolculuk{position:relative;z-index:2;max-width:880px;margin:14vh auto 0;padding:0 6vw;font-family:Georgia,serif;color:#d8c9a8}'
++'#yolculuk .k{font-size:.7rem;letter-spacing:.42em;text-transform:uppercase;color:#e8b84b;margin-bottom:1.4rem}'
++'#yolculuk .r1{margin:.5rem 0;color:#cfc2a3}#yolculuk a{color:#e8b84b}'
++'#yolculuk .pb{height:6px;background:#1b1812;border:1px solid #6b5d4244;margin:1rem 0 .4rem}#yolculuk .pb i{display:block;height:100%;background:linear-gradient(90deg,#8a6a22,#e8b84b)}'
++'#yolculuk small{color:#8f8570;display:block;margin-top:.4rem}#yolculuk button{font:inherit;background:none;border:0;color:#8f8570;text-decoration:underline;cursor:pointer;padding:0}'
++'.bk.qok{box-shadow:inset 0 -4px 0 #e8b84b}';
+var st=D.createElement('style');st.textContent=css;D.head.appendChild(st);
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})}
+function nfind(k){for(var i=0;i<NIYET.length;i++)if(NIYET[i].k===k)return NIYET[i]}
+function gate(){
+  var g=D.createElement('div');g.id='qyg';g.setAttribute('role','dialog');g.setAttribute('aria-modal','true');g.setAttribute('aria-label',T('Yolculuğa başla','Begin the journey'));
+  g.innerHTML='<div class="b"><h2>'+T('Hangi kapıdan gireceksin?','Which door will you take?')+'</h2><p>'+T('Seçimin yalnızca bu tarayıcıda saklanır; istediğin an değiştirebilirsin.','Your choice stays in this browser only; change it any time.')+'</p><div class="g">'
+   +NIYET.map(function(n){return'<button class="n" data-k="'+n.k+'"><b>'+esc(n.a)+'</b>'+esc(n.d)+'</button>'}).join('')+'</div><button class="s" data-k="">'+T('Şimdilik atla','Skip for now')+'</button></div>';
+  D.body.appendChild(g);
+  function close(){if(g.parentNode)g.parentNode.removeChild(g)}
+  g.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button');if(!b)return;var k=b.getAttribute('data-k');
+    if(k){Y.niyet=k;delete Y.atla}else Y.atla=1;put('qyol',Y);close();panel();
+    var n=k&&nfind(k);if(n){if(n.u.charAt(0)==='#'){var t=D.querySelector(n.u);if(t)t.scrollIntoView({behavior:'smooth'})}else location.href=n.u}});
+  g.addEventListener('keydown',function(e){if(e.key==='Escape'){Y.atla=1;put('qyol',Y);close()}});
+  var f=g.querySelector('button.n');if(f)f.focus();
+}
+function panel(){
+  var old=D.getElementById('yolculuk');if(old)old.parentNode.removeChild(old);
+  var books=D.querySelectorAll('.books a.bk'),tot=books.length,ok=0,i;
+  for(i=0;i<books.length;i++){var h=books[i].getAttribute('href')||'',id=h.replace(/^kitap-|\.html$/g,'');if(Y.kitap.indexOf(id)>=0){books[i].className+=' qok';ok++}}
+  var W=get('qlog')||{},w=0,k;for(k in W)if(W.hasOwnProperty(k))w++;if(w>95)w=95;
+  var n=Y.niyet&&nfind(Y.niyet),has=Y.son||w||ok;
+  var sec=D.createElement('section');sec.id='yolculuk';
+  var h='<div class="k">'+T('Yolculuğun','Your journey')+'</div>';
+  if(n)h+='<div class="r1">'+T('Rotan: ','Your route: ')+'<b>'+esc(n.a)+'</b> · <a href="#" id="qyn">'+T('değiştir','change')+'</a></div>';
+  else h+='<div class="r1"><a href="#" id="qyn">'+T('Hangi kapıdan gireceğini seç','Choose your door')+'</a></div>';
+  if(Y.son)h+='<div class="r1">'+T('Devam et: ','Continue: ')+'<a href="'+esc(Y.son.u)+'">'+esc(Y.son.t)+'</a></div>';
+  var base=1,sum=base+ok+w,all=base+tot+95;   // ilk adım ("yolculuğa başladın") baştan sayılır
+  h+='<div class="pb" role="progressbar" aria-valuemin="0" aria-valuemax="'+all+'" aria-valuenow="'+sum+'"><i style="width:'+Math.round(sum/all*100)+'%"></i></div>'
+   +'<div class="r1">'+T('Bıraktığın iz: ','Your trace: ')+'<b>'+sum+' / '+all+'</b> · '+ok+' / '+tot+T(' kitap kapısı',' book doors')+' · '+w+' / 95'+T(' dünya',' worlds')+'</div>'
+   +'<div class="r1"><a href="zaman.html">'+T('Evren Zaman Çizgisi','Universe timeline')+'</a></div>'
+   +'<small>'+T('Bu iz yalnızca bu tarayıcıda saklanır; çerez ve izleme yoktur.','This trace stays in this browser only; no cookies, no tracking.')+(has?' <button id="qyr">'+T('Sıfırla','Reset')+'</button>':'')+'</small>';
+  sec.innerHTML=h;var ref=D.getElementById('kitaplar');ref.parentNode.insertBefore(sec,ref);
+  var a=D.getElementById('qyn');if(a)a.addEventListener('click',function(e){e.preventDefault();gate()});
+  var r=D.getElementById('qyr');if(r)r.addEventListener('click',function(){Y={kitap:[]};put('qyol',Y);location.reload()});
+}
+panel();
+if(!Y.niyet&&!Y.atla&&!/#/.test(location.hash)&&!/[?&]nogate/.test(location.search))setTimeout(gate,900);
+})();

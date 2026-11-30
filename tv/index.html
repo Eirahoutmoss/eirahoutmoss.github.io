@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qul Efsaneleri · TV</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#05050a;color:#f2ead8;font:28px/1.35 Georgia,serif}
+#app{position:absolute;left:0;top:0;right:0;bottom:0;padding:40px 64px}
+h1{font-size:64px;letter-spacing:.12em;color:#f0cf7a;font-weight:normal}
+h2{font-size:44px;color:#f0cf7a;font-weight:normal;margin-bottom:8px}
+.sub{color:#cdbf9f;margin:8px 0 28px}
+.tiles{display:block;white-space:nowrap}
+.tile,.chip,.card,.btn{display:inline-block;vertical-align:top;border:3px solid #6b5d42;background:#14121c;color:#f2ead8;border-radius:10px;padding:18px 26px;margin:0 20px 20px 0;white-space:normal}
+.tile{width:270px;height:190px;font-size:34px}
+.tile small{display:block;font-size:28px;color:#cdbf9f;margin-top:8px}
+.chip{padding:4px 14px;margin:0 8px 8px 0;font-size:28px;border-width:2px}
+.chip.on{background:#3a3020}
+.card{width:270px;padding:10px;margin:0 16px 16px 0;font-size:28px;height:262px;overflow:hidden}
+.card img,.card .ph{display:block;width:100%;height:150px;object-fit:cover;background:#221d2c;margin-bottom:8px;border-radius:6px}
+.card b{display:block;font-weight:normal;color:#f0cf7a;line-height:1.15}
+.card.k{width:210px;height:330px}
+.card.s{height:205px}.card.s img,.card.s .ph{height:110px}
+.chip{padding:0 10px;margin:0 6px 6px 0}
+.card.k img{height:210px;object-fit:cover}
+.f{border-color:#ffe08a!important;box-shadow:0 0 0 5px #ffe08a88,0 0 28px #ffe08a;background:#2b2418!important}
+.hint{position:absolute;left:64px;bottom:18px;right:64px;font-size:28px;color:#a89c7c}
+.scroll{position:absolute;left:64px;right:64px;top:150px;bottom:70px;overflow:hidden}
+.two{position:absolute;left:64px;right:64px;top:130px;bottom:70px}
+.two img{float:left;width:340px;margin-right:36px;border-radius:8px;border:2px solid #6b5d42}
+.two .tx{overflow:hidden;height:100%;position:relative}
+.two p{margin:0 0 14px}
+.two .e{color:#cdbf9f}
+canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+#bar{position:absolute;left:64px;bottom:18px;right:64px;font-size:34px;color:#f0cf7a}
+#bar small{font-size:28px;color:#a89c7c;margin-left:16px}
+.pg{position:absolute;right:64px;top:50px;color:#a89c7c}
+</style></head><body><div id="app"></div>
+<script src="veri.js?v=4812b18d49"></script>
+<script>
+(function(){
+var D=window.TV,app=document.getElementById('app'),stack=[],items=[],fi=0,onKey=null,wrap=null,cv=null,H={};
+function el(t,c,x,p){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.appendChild(document.createTextNode(x));if(p)p.appendChild(e);return e}
+function clear(){cv=null;wrap=null;while(app.firstChild)app.removeChild(app.firstChild);items=[];fi=0;onKey=null}
+function setF(i){if(!items.length)return;if(items[fi])items[fi].className=items[fi].className.replace(/ f\b/g,'');fi=i;items[fi].className+=' f';
+ if(wrap){var e=items[fi],t=e.offsetTop-wrap.offsetTop;if(t<wrap.scrollTop)wrap.scrollTop=t-10;else if(t+e.offsetHeight>wrap.scrollTop+wrap.clientHeight)wrap.scrollTop=t+e.offsetHeight-wrap.clientHeight+10}}
+function mid(e){var r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]}
+function move(dx,dy){if(!items.length)return false;var a=mid(items[fi]),b=-1,bs=1e12;for(var i=0;i<items.length;i++){if(i==fi)continue;var m=mid(items[i]),x=m[0]-a[0],y=m[1]-a[1];
+ if(dx&&x*dx<=0)continue;if(dy&&y*dy<=0)continue;var s=dx?Math.abs(x)+Math.abs(y)*3:Math.abs(y)+Math.abs(x)*3;if(s<bs){bs=s;b=i}}
+ if(b<0)return false;setF(b);return true}
+function nav(k,more){var d={37:[-1,0],38:[0,-1],39:[1,0],40:[0,1]}[k];if(!d)return false;if(!move(d[0],d[1])&&more)more(d);return true}
+function go(n,a){stack.push([n,a]);S[n](a)}
+function back(){if(stack.length>1){stack.pop();var s=stack[stack.length-1];S[s[0]](s[1])}}
+function hint(t){el('div','hint',t,app)}
+function btn(p,c,t,fn,sub){var e=el('div',c,t,p);if(sub)el('small','',sub,e);e.fn=fn;items.push(e);return e}
+var KB=34,KS={n:0};
+function esc(k,e){return k==8||k==27||k==10009||k==461||k==166||e.key=='Escape'||e.key=='Back'||e.key=='XF86Back'||e.key=='BrowserBack'}
+function gname(id){for(var i=0;i<D.g.length;i++)if(D.g[i][0]==id)return D.g[i][1];return id}
+var S={};
+S.home=function(){clear();el('h1','','QUL EFSANELERİ',app);el('div','sub','Hasan Güler · hafif TV sürümü · ok tuşları ve Enter',app);var t=el('div','tiles',null,app);
+ btn(t,'tile','Galaksi Haritası',function(){go('map')},'yıldız haritası');
+ btn(t,'tile','Dünyalar',function(){go('dunyalar',{h:0,pg:0})},(D.p.length-2)+' gezegen · 2 eşik');
+ btn(t,'tile','Külliyat',function(){go('kulliyat')},D.k.length+' kitap');
+ btn(t,'tile','Hakkında',function(){go('hakkinda')},'');
+ var t2=el('div','tiles',null,app);btn(t2,'tile','Tam sürüme geç',function(){location.href='../?full=1'},'3B galaksi (güçlü cihaz)');
+ setF(0);hint('Seç: ← ↑ → ↓ · Aç: Enter · Geri: Back');
+ onKey=function(k){if(nav(k))return;if(k==13)items[fi].fn()}};
+S.hakkinda=function(){clear();el('h2','','Hakkında',app);var w=el('div','scroll',null,app);
+ var a=['Qul Efsaneleri, Hasan Güler’in külliyatıdır: gezegenlerden, galaksilerden ve kitaplardan oluşan bir evren.','Bu hafif sürüm akıllı televizyonlar ve zayıf cihazlar içindir. 3B galaksi haritası ve müzik, tam sürümde açılır (Tam sürüme geç).','Bu sayfa içeriği kanon dosyalarından otomatik üretilir: '+D.g.length+' galaksi, '+(D.p.length-2)+' gezegen, 2 eşik, '+D.k.length+' kitap.'];
+ for(var i=0;i<a.length;i++)el('p','',a[i],w).style.marginBottom='18px';
+ hint('Geri: Back');onKey=function(k,e){if(esc(k,e))back()}};
+/* ---- Harita ---- */
+S.map=function(){clear();cv=el('canvas');cv.width=1280;cv.height=720;app.appendChild(cv);app.style.padding='0';
+ var ci=0,i,g,pts=[];for(i=0;i<D.g.length;i++){g=D.g[i];pts.push([90+g[2]*1.1,70+g[3]*0.54]);if(g[0]=='home')ci=i}
+ if(H.mi!=null)ci=H.mi;
+ var bar=el('div',null,null,app);bar.id='bar';
+ var st=[],r=7;for(i=0;i<140;i++){r=(r*9301+49297)%233280;var sx=r/233280*1280;r=(r*9301+49297)%233280;st.push([sx,r/233280*720])}
+ function draw(){var c=cv.getContext('2d');c.fillStyle='#05050a';c.fillRect(0,0,1280,720);c.fillStyle='#8a8478';for(var j=0;j<st.length;j++)c.fillRect(st[j][0],st[j][1],2,2);
+  for(var j=0;j<D.g.length;j++){var q=D.g[j],p=pts[j],rad=6+q[4]*1.6;c.fillStyle='rgba('+q[5]+',.28)';c.beginPath();c.arc(p[0],p[1],rad+6,0,6.3);c.fill();c.fillStyle='rgb('+q[5]+')';c.beginPath();c.arc(p[0],p[1],rad,0,6.3);c.fill()}
+  var s=D.g[ci],p=pts[ci];c.strokeStyle='#ffe08a';c.lineWidth=4;c.beginPath();c.arc(p[0],p[1],6+s[4]*1.6+14,0,6.3);c.stroke();
+  bar.innerHTML='';bar.appendChild(document.createTextNode(s[1]));el('small','',s[4]+' dünya · Enter: gir · Back: geri',bar)}
+ draw();
+ onKey=function(k,e){if(esc(k,e)){app.style.padding='';back();return}
+  if(k==13){H.mi=ci;app.style.padding='';go('galaksi',D.g[ci][0]);return}
+  var d={37:[-1,0],38:[0,-1],39:[1,0],40:[0,1]}[k];if(!d)return;var a=pts[ci],b=-1,bs=1e12;
+  for(var j=0;j<pts.length;j++){if(j==ci)continue;var x=pts[j][0]-a[0],y=pts[j][1]-a[1];if(d[0]&&x*d[0]<=0)continue;if(d[1]&&y*d[1]<=0)continue;var sc=d[0]?Math.abs(x)+Math.abs(y)*2.5:Math.abs(y)+Math.abs(x)*2.5;if(sc<bs){bs=sc;b=j}}
+  if(b>=0){ci=b;draw()}}};
+/* ---- Galaksi: gezegen listesi ---- */
+function pcard(p,parent,fn){var c=el('div','card',null,parent);if(p[7]){var im=el('img');im.src='img/'+p[0]+'.jpg';im.alt='';c.appendChild(im)}else el('div','ph',null,c);el('b','',p[1],c);c.fn=fn;items.push(c);return c}
+S.galaksi=function(id){clear();el('h2','',gname(id),app);var w=el('div','scroll',null,app);wrap=w;var any=0;
+ for(var i=0;i<D.p.length;i++)if(D.p[i][4]==id){(function(p){pcard(p,w,function(){go('gezegen',p[0])});any=1})(D.p[i])}
+ if(items.length)setF(0);hint('Aç: Enter · Geri: Back');
+ onKey=function(k,e){if(esc(k,e)){back();return}if(nav(k))return;if(k==13&&items[fi])items[fi].fn()}};
+function pget(key){for(var i=0;i<D.p.length;i++)if(D.p[i][0]==key)return D.p[i]}
+S.gezegen=function(key){clear();var p=pget(key);var t=el('div','two',null,app);if(p[7]){var im=el('img');im.src='img/'+p[0]+'.jpg';im.alt='';t.appendChild(im)}
+ var x=el('div','tx',null,t),in_=el('div',null,null,x);el('h2','',p[1],in_);el('p','e',p[2],in_);el('p','',p[3],in_);if(p[5])el('p','e','Kod: '+p[5],in_);if(p[6])el('p','e','Durum: '+p[6],in_);
+ var off=0;hint('Metin: ↑ ↓ · Geri: Back');
+ onKey=function(k,e){if(esc(k,e)){back();return}if(k==40){off=Math.min(off+160,Math.max(0,in_.offsetHeight-x.clientHeight+20));in_.style.marginTop=(-off)+'px'}if(k==38){off=Math.max(0,off-160);in_.style.marginTop=(-off)+'px'}}};
+/* ---- Dünyalar: sayfalı liste + harf süzgeci ---- */
+var PER=8;
+S.dunyalar=function(a){clear();var h=a.h,pg=a.pg;var L={},ls=[];for(var i=0;i<D.p.length;i++){var c=D.p[i][1].charAt(0).toLocaleUpperCase('tr');if(!L[c]){L[c]=1;ls.push(c)}}ls.sort(function(x,y){return x.localeCompare(y,'tr')});
+ var sel=h?ls[h-1]:null,list=[];for(i=0;i<D.p.length;i++)if(!sel||D.p[i][1].charAt(0).toLocaleUpperCase('tr')==sel)list.push(D.p[i]);
+ var pages=Math.max(1,Math.ceil(list.length/PER));if(pg>=pages)pg=pages-1;if(pg<0)pg=0;
+ el('h2','','Dünyalar',app);el('div','pg','Sayfa '+(pg+1)+'/'+pages+' · '+list.length+' kayıt',app);
+ var cr=el('div',null,null,app);cr.style.cssText='position:absolute;left:64px;right:64px;top:100px;height:96px;overflow:hidden';
+ var chips=[];for(i=0;i<=ls.length;i++){(function(n){var c=el('div','chip'+(n==h?' on':''),n?ls[n-1]:'Tümü',cr);c.fn=function(){go2({h:n,pg:0})};items.push(c);chips.push(c)})(i)}
+ var gw=el('div',null,null,app);gw.style.cssText='position:absolute;left:64px;right:64px;top:214px;bottom:70px;overflow:hidden';
+ var first=items.length,part=list.slice(pg*PER,pg*PER+PER);
+ for(i=0;i<part.length;i++){(function(p){pcard(p,gw,function(){H.d={h:h,pg:pg};go('gezegen',p[0])}).className+=' s'})(part[i])}
+ setF(a.fi===-1?items.length-1:(part.length?first:h));hint('← → ↑ ↓ gez · Sayfa: kenara git ya da PgUp/PgDn · Geri: Back');
+ function go2(n){stack.pop();stack.push(['dunyalar',n]);S.dunyalar(n)}
+ function pagechg(d){var np=pg+d;if(np<0||np>=pages)return;stack.pop();stack.push(['dunyalar',{h:h,pg:np,fi:d>0?first:-1}]);S.dunyalar(stack[stack.length-1][1])}
+ onKey=function(k,e){if(esc(k,e)){back();return}if(k==33){pagechg(-1);return}if(k==34){pagechg(1);return}
+  if(nav(k,function(d){if(fi>=first){if(d[0]>0||d[1]>0)pagechg(1);else if(d[1]<0&&fi<first+4){setF(h)}else pagechg(-1)}}))return;
+  if(k==13&&items[fi])items[fi].fn()}};
+/* ---- Külliyat ---- */
+S.kulliyat=function(){clear();el('h2','','Külliyat',app);var w=el('div','scroll',null,app);wrap=w;
+ for(var i=0;i<D.k.length;i++){(function(b){var c=el('div','card k',null,w);if(b.img){var im=el('img');im.src='img/k_'+b.id+'.jpg';im.alt='';c.appendChild(im)}else el('div','ph',null,c);el('b','',b.t,c);c.fn=function(){go('kitap',b.id)};items.push(c)})(D.k[i])}
+ setF(0);hint('Aç: Enter · Geri: Back');onKey=function(k,e){if(esc(k,e)){back();return}if(nav(k))return;if(k==13)items[fi].fn()}};
+S.kitap=function(id){clear();var b;for(var i=0;i<D.k.length;i++)if(D.k[i].id==id)b=D.k[i];
+ var t=el('div','two',null,app);if(b.img){var im=el('img');im.src='img/k_'+b.id+'.jpg';im.alt='';im.style.width='220px';t.appendChild(im)}
+ var x=el('div','tx',null,t),n=el('div',null,null,x);el('h2','',b.t,n);if(b.tags.length)el('p','e',b.tags.join(' · '),n);if(b.hook)el('p','',b.hook,n);for(i=0;i<b.oz.length;i++)el('p','',b.oz[i],n);
+ var off=0;hint('Metin: ↑ ↓ · Önceki/sonraki kitap: ← → · Geri: Back');
+ onKey=function(k,e){if(esc(k,e)){back();return}
+  if(k==40){off=Math.min(off+160,Math.max(0,n.offsetHeight-x.clientHeight+20));n.style.marginTop=(-off)+'px'}else if(k==38){off=Math.max(0,off-160);n.style.marginTop=(-off)+'px'}
+  else if(k==37||k==39){var j=(i0(id)+(k==39?1:-1)+D.k.length)%D.k.length;stack.pop();go('kitap',D.k[j].id)}}};
+function i0(id){for(var i=0;i<D.k.length;i++)if(D.k[i].id==id)return i;return 0}
+addEventListener('keydown',function(e){var k=e.keyCode;if(k==37||k==38||k==39||k==40||k==13||k==8||k==27||k==33||k==34||k==10009||k==461||k==166){e.preventDefault()}
+ if(onKey)onKey(k,e)});
+try{if(!D){document.getElementById('app').innerHTML='Veri yüklenemedi.'}else{stack.push(['home']);S.home()}}catch(e){}
+})();
+</script></body></html>
