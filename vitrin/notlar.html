@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="tr"><head>
+<link rel="canonical" href="https://eirahoutmoss.github.io/?p=vitrin/notlar.html">
+<meta name="description" content="Okurken aldığın notlar ve alıntılar; yalnızca bu tarayıcıda saklanır.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Qul Efsaneleri">
+<meta property="og:title" content="Not Defteri · Qul Efsaneleri">
+<meta property="og:description" content="Okurken aldığın notlar ve alıntılar; yalnızca bu tarayıcıda saklanır.">
+<meta property="og:url" content="https://eirahoutmoss.github.io/?p=vitrin/notlar.html">
+<meta property="og:image" content="https://eirahoutmoss.github.io/og/site.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Not Defteri · Qul Efsaneleri">
+<meta name="twitter:description" content="Okurken aldığın notlar ve alıntılar; yalnızca bu tarayıcıda saklanır.">
+<meta name="twitter:image" content="https://eirahoutmoss.github.io/og/site.jpg"><script>if(top===self&&!/solo/.test(location.search))location.replace("../index.html?p=vitrin/notlar.html")</script><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Not Defteri · Qul Efsaneleri</title>
+
+<link href="kitap.css" rel="stylesheet"/>
+<style>
+.qw{clip-path:none!important;animation:none!important}.eye,.hook{opacity:1}
+.nb-bar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin:2rem 0 1rem}
+.nb-bar input[type=search]{flex:1 1 220px;background:#0e0c14;border:1px solid #6b5d42;color:#e6dbc2;font:inherit;font-size:1rem;padding:.7rem .9rem}
+.nb-bar input:focus{outline:0;border-color:#e8b84b}
+.btn{font:inherit;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--g);background:none;border:1px solid #e8b84b88;padding:.7rem 1.1rem;cursor:pointer;text-decoration:none;transition:.3s}
+.btn:hover,.btn:focus-visible{background:#e8b84b;color:#05050a}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.6rem}
+.chips button{font:inherit;font-size:.8rem;letter-spacing:.08em;color:#cfc2a3;background:none;border:1px solid #6b5d4299;padding:.3rem .8rem;cursor:pointer}
+.chips button.on{border-color:#e8b84b;color:#e8b84b;background:#1a1610}
+.nt{border-top:1px solid #6b5d4244;padding:1.3rem 0}
+.nt .m{font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:var(--d);display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:.6rem}
+.nt .m a{color:var(--g);text-decoration:none}
+.nt q{display:block;quotes:none;font-style:italic;color:#e6dbc2;margin:.3rem 0 .8rem;padding-left:12px;border-left:1px solid #e8b84b66;line-height:1.6;font-size:.95rem}
+.nt .x{white-space:pre-wrap;color:#d8c9a8;line-height:1.7;font-size:1rem;cursor:text;min-height:1.7em}
+.nt .x:empty:before{content:attr(data-ph);color:#6b5d42}
+.nt textarea{width:100%;min-height:6em;background:#0e0c14;border:1px solid #e8b84b;color:#e6dbc2;font:inherit;font-size:1rem;line-height:1.6;padding:.7rem;box-sizing:border-box}
+.nt .a{margin-top:.6rem;display:flex;gap:1rem}.nt .a button{font:inherit;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:#8f8570;background:none;border:0;cursor:pointer;padding:0}.nt .a button:hover{color:var(--g)}
+.nt .tg{color:#e8b84b}
+.bos{color:#8f8570;padding:3rem 0;max-width:34em;line-height:1.7}
+.izn{color:var(--d);font-size:.82rem;max-width:40em;margin-top:2rem}
+</style>
+</head><body>
+<div class="neb" style="--a:#b8a07a"></div>
+<main>
+<a class="back" href="index.html" id="geri">← Vitrin</a>
+<div class="eye">Qul Efsaneleri</div>
+<h1 id="h">Not Defteri</h1>
+<p class="hook" id="hook"></p>
+<div class="nb-bar"><input type="search" id="q"/><button class="btn" id="ad"></button></div>
+<div class="chips" id="chips"></div>
+<div id="liste"></div>
+<div class="nb-bar" style="margin-top:2rem"><button class="btn" id="exm"></button><button class="btn" id="exj"></button><label class="btn" id="imp" tabindex="0"><span></span><input type="file" id="imf" accept="application/json,.json" hidden/></label></div>
+<p class="izn" id="izn"></p>
+</main>
+<footer>© HASAN GÜLER · QUL EFSANELERİ</footer>
+<script>
+(function(){
+var D=document,EN=false;try{EN=localStorage.getItem('qlang')==='en'}catch(e){}
+var T=function(a,b){return EN?b:a};
+function $(i){return D.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})}
+function load(){try{var a=JSON.parse(localStorage.getItem('qnot')||'[]');return a&&a.push?a:[]}catch(e){return[]}}
+function save(a){try{localStorage.setItem('qnot',JSON.stringify(a))}catch(e){}}
+var N=load(),flt='',tag='',edit=null;
+$('geri').textContent=T('← Vitrin','← Showcase');$('h').textContent=T('Not Defteri','Notebook');
+$('hook').textContent=T('Okurken aklına düşenler ve seçip sakladığın satırlar. Yalnızca bu tarayıcıda durur.','What came to mind while reading, and the lines you kept. It stays in this browser only.');
+$('q').placeholder=T('Notlarda ara…','Search notes…');$('ad').textContent=T('Yeni not','New note');
+$('exm').textContent=T('Markdown indir','Download Markdown');$('exj').textContent=T('JSON yedeği','JSON backup');$('imp').firstChild.textContent=T('Yedeği içe aktar','Import backup');
+$('izn').textContent=T('Tarayıcı verisini temizlersen notların da silinir; arada JSON yedeği indirmeni öneririz. Hiçbir şey sunucuya gitmez.','Clearing browser data also clears your notes; download a JSON backup now and then. Nothing is sent to any server.');
+function link(k){var p=String(k||'').split(':'),t=p[0],v=p.slice(1).join(':');
+ if(t==='book')return'kitap-'+v+'.html';if(t==='planet')return'../galaksi/index.html?planet='+encodeURIComponent(v);if(t==='page')return v;return''}
+function tags(x){var m=String(x||'').match(/#[\p{L}\p{N}_-]+/gu)||[];return m.map(function(s){return s.toLowerCase()})}
+function fmt(t){var d=new Date(t);return d.toLocaleDateString(EN?'en':'tr',{day:'numeric',month:'short',year:'numeric'})}
+function hl(x){return esc(x).replace(/#[\p{L}\p{N}_-]+/gu,function(m){return'<span class="tg">'+m+'</span>'})}
+function render(){
+ var all={},i;N.forEach(function(n){tags(n.x).forEach(function(t){all[t]=(all[t]||0)+1})});
+ var tk=Object.keys(all).sort(function(a,b){return all[b]-all[a]});
+ $('chips').innerHTML=tk.map(function(t){return'<button data-t="'+esc(t)+'" class="'+(t===tag?'on':'')+'">'+esc(t)+' · '+all[t]+'</button>'}).join('');
+ var L=N.filter(function(n){if(tag&&tags(n.x).indexOf(tag)<0)return false;if(!flt)return true;var h=((n.x||'')+' '+(n.q||'')+' '+(n.a||'')).toLowerCase();return h.indexOf(flt)>=0});
+ if(!L.length){$('liste').innerHTML='<p class="bos">'+(N.length?T('Eşleşen not yok.','No matching notes.'):T('Henüz not yok. Herhangi bir sayfada N tuşuna bas ya da bir cümleyi seçip "Nota al" de.','No notes yet. Press N on any page, or select a sentence and choose "Note this".'))+'</p>';return}
+ $('liste').innerHTML=L.map(function(n){var u=link(n.k);return'<div class="nt" data-id="'+esc(n.id)+'"><div class="m"><span>'+fmt(n.t)+'</span>'+(u?'<a href="'+esc(u)+'">'+esc(n.a||n.k)+'</a>':'<span>'+esc(n.a||'')+'</span>')+'</div>'
+  +(n.q?'<q>'+esc(n.q)+'</q>':'')
+  +(edit===n.id?'<textarea>'+esc(n.x)+'</textarea><div class="a"><button data-a="ok">'+T('Kaydet','Save')+'</button><button data-a="no">'+T('Vazgeç','Cancel')+'</button></div>'
+   :'<div class="x" data-ph="'+T('Not ekle…','Add a note…')+'" data-a="ed">'+hl(n.x||'')+'</div><div class="a"><button data-a="ed">'+T('Düzenle','Edit')+'</button><button data-a="cd">'+T('Kart','Card')+'</button><button data-a="rm">'+T('Sil','Delete')+'</button></div>')+'</div>'}).join('');
+ var ta=$('liste').querySelector('textarea');if(ta){ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)}}
+$('q').addEventListener('input',function(){flt=this.value.trim().toLowerCase();render()});
+$('chips').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;tag=tag===b.getAttribute('data-t')?'':b.getAttribute('data-t');render()});
+$('ad').onclick=function(){var n={id:Date.now().toString(36),t:Date.now(),k:'page:notlar.html',a:T('Not Defteri','Notebook'),q:'',x:''};N.unshift(n);save(N);edit=n.id;render()};
+var rmArm=null;
+$('liste').addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;var box=b.closest('.nt'),id=box.getAttribute('data-id'),a=b.getAttribute('data-a'),n=N.filter(function(z){return z.id===id})[0];if(!n)return;
+ if(a==='cd'){card(n)}
+ else if(a==='ed'){edit=id;render()}
+ else if(a==='no'){edit=null;if(!n.x&&!n.q){N=N.filter(function(z){return z.id!==id});save(N)}render()}
+ else if(a==='ok'){n.x=box.querySelector('textarea').value.trim();edit=null;save(N);render()}
+ else if(a==='rm'){if(rmArm!==id){rmArm=id;b.textContent=T('Emin misin?','Sure?');setTimeout(function(){rmArm=null;if(b.isConnected)b.textContent=T('Sil','Delete')},3000)}else{N=N.filter(function(z){return z.id!==id});save(N);rmArm=null;render()}}});
+$('liste').addEventListener('keydown',function(e){var ta=e.target.closest('textarea');if(!ta)return;e.stopPropagation();if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){var b=ta.closest('.nt').querySelector('[data-a=ok]');b&&b.click()}else if(e.key==='Escape'){var c=ta.closest('.nt').querySelector('[data-a=no]');c&&c.click()}});
+
+function wrapT(x,t,w){var ws=String(t).split(/\s+/),L=[],cur='';ws.forEach(function(s){var u=cur?cur+' '+s:s;if(x.measureText(u).width>w&&cur){L.push(cur);cur=s}else cur=u});if(cur)L.push(cur);return L}
+function card(n){var c=D.createElement('canvas');c.width=1200;c.height=630;var x=c.getContext('2d');
+ var bg=x.createRadialGradient(600,300,0,600,300,760);bg.addColorStop(0,'#17131f');bg.addColorStop(1,'#05050a');x.fillStyle=bg;x.fillRect(0,0,1200,630);
+ var sd=0;for(var i=0;i<String(n.id).length;i++)sd=(sd*31+String(n.id).charCodeAt(i))>>>0;function r(){sd=(sd*1664525+1013904223)>>>0;return sd/4294967296}
+ for(i=0;i<110;i++){x.fillStyle='rgba(255,236,190,'+(.1+r()*.5)+')';var s=r()*2.2;x.fillRect(r()*1200,r()*630,s,s)}
+ var gl=x.createRadialGradient(600,315,0,600,315,300);gl.addColorStop(0,'rgba(232,184,75,.08)');gl.addColorStop(1,'rgba(232,184,75,0)');x.fillStyle=gl;x.fillRect(0,0,1200,630);
+ var tx=(n.q||n.x||'').replace(/#[\p{L}\p{N}_-]+/gu,'').trim()||n.x||'',fs=44,lines,maxH=330;
+ x.textBaseline='alphabetic';do{x.font='italic 400 '+fs+'px Georgia,serif';lines=wrapT(x,tx,980);fs-=2}while(lines.length*fs*1.4>maxH&&fs>20);
+ var lh=fs*1.4+2,y0=315-lines.length*lh/2+fs*.7;x.fillStyle='#efe6d0';x.textAlign='left';lines.forEach(function(l,j){x.fillText(l,110,y0+j*lh)});
+ x.fillStyle='#e8b84b';x.font='italic 90px Georgia,serif';x.fillText('\u201C',50,y0-fs*.1);
+ x.fillStyle='#8f8570';x.font='400 20px Georgia,serif';x.fillText('\u2014 '+(n.a||''),110,560);
+ x.textAlign='right';x.fillStyle='#6b5d42';x.font='400 16px Georgia,serif';x.fillText('QUL EFSANELER\u0130',1140,560);
+ c.toBlob(function(b){var a=D.createElement('a');a.href=URL.createObjectURL(b);a.download='qul-kart.png';D.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)},'image/png')}
+function dl(name,type,txt){var b=new Blob([txt],{type:type}),a=D.createElement('a');a.href=URL.createObjectURL(b);a.download=name;D.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+$('exj').onclick=function(){dl('qul-notlar.json','application/json',JSON.stringify(N,null,1))};
+$('exm').onclick=function(){var md='# '+T('Qul Efsaneleri · Notlarım','Qul Efsaneleri · My notes')+'\n\n';N.forEach(function(n){md+='## '+(n.a||n.k)+' · '+fmt(n.t)+'\n\n';if(n.q)md+='> '+String(n.q).replace(/\n/g,'\n> ')+'\n\n';if(n.x)md+=n.x+'\n\n'});dl('qul-notlar.md','text/markdown',md)};
+$('imf').addEventListener('change',function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var a=JSON.parse(r.result);if(!a||!a.push)throw 0;var ids={};N.forEach(function(n){ids[n.id]=1});var c=0;a.forEach(function(n){if(n&&n.id&&typeof n.x==='string'&&!ids[n.id]){N.push({id:String(n.id),t:+n.t||Date.now(),k:String(n.k||''),a:String(n.a||''),q:String(n.q||''),x:n.x});c++}});N.sort(function(p,q){return q.t-p.t});save(N);render();alert(T(c+' not eklendi.',c+' notes added.'))}catch(e){alert(T('Dosya okunamadı.','Could not read file.'))}};r.readAsText(f)});
+render();
+})();
+</script><script src="efekt.js?v=ede328ac7c" defer></script><script src="derin.js?v=ede328ac7c" defer></script></body></html>

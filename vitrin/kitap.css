@@ -1,7 +1,7 @@
 /* Kitap tanıtım sayfaları için ortak stil (kitap_sayfalari.py üretir) */
 :root{--g:#e8b84b;--p:#d8c9a8;--d:#8f8570;--v:#05050a;--ln:#6b5d4244}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:hidden}
 body{background:var(--v);color:var(--p);font:19px/1.8 Georgia,'Times New Roman',serif;overflow-x:hidden}
 .neb{--a:#3d6fb8;position:fixed;inset:-10%;z-index:0;pointer-events:none;filter:blur(30px);
  background:radial-gradient(38% 30% at 18% 20%,color-mix(in srgb,var(--a) 24%,transparent),transparent),radial-gradient(34% 28% at 82% 72%,#3d6fb826,transparent),radial-gradient(28% 24% at 70% 18%,#e8b84b12,transparent)}

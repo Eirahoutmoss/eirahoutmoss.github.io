@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr"><head>
+<link rel="canonical" href="https://eirahoutmoss.github.io/?p=vitrin/iz.html">
+<meta name="description" content="Evrende bıraktığın iz: ziyaret ettiğin dünyalar ve kitap kapıları, yalnızca bu tarayıcıda.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Qul Efsaneleri">
+<meta property="og:title" content="Yürüyüşün · Qul Efsaneleri">
+<meta property="og:description" content="Evrende bıraktığın iz: ziyaret ettiğin dünyalar ve kitap kapıları, yalnızca bu tarayıcıda.">
+<meta property="og:url" content="https://eirahoutmoss.github.io/?p=vitrin/iz.html">
+<meta property="og:image" content="https://eirahoutmoss.github.io/og/site.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Yürüyüşün · Qul Efsaneleri">
+<meta name="twitter:description" content="Evrende bıraktığın iz: ziyaret ettiğin dünyalar ve kitap kapıları, yalnızca bu tarayıcıda.">
+<meta name="twitter:image" content="https://eirahoutmoss.github.io/og/site.jpg"><script>if(top===self&&!/solo/.test(location.search))location.replace("../index.html?p=vitrin/iz.html")</script><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Yürüyüşün · Qul Efsaneleri</title>
+
+<link href="kitap.css" rel="stylesheet"/>
+<style>
+.eye,.hook{opacity:1}.izw{position:relative;margin:2vh 0 2vh;border:1px solid #6b5d4244;background:radial-gradient(ellipse at 50% 50%,#0f0d16,#05050a);aspect-ratio:2/1;overflow:hidden}
+.izw canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.izs{display:flex;flex-wrap:wrap;gap:2.4rem;margin:1.4rem 0}
+.izs div{font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--d)}
+.izs b{display:block;font-weight:400;font-size:2.4rem;letter-spacing:.04em;color:var(--g);text-shadow:0 0 30px #e8b84b55;text-transform:none}
+.izb{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.6rem 0}
+.izb button,.izb a{font:inherit;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--g);background:none;border:1px solid #e8b84b88;padding:.8rem 1.4rem;cursor:pointer;text-decoration:none;transition:.35s}
+.izb button:hover,.izb a:hover,.izb button:focus-visible{background:#e8b84b;color:#05050a}
+.izn{color:var(--d);font-size:.85rem;max-width:36em}
+#izbos{display:none;position:absolute;inset:0;align-items:center;justify-content:center;text-align:center;color:#8f8570;letter-spacing:.14em;padding:0 8%;font-size:.95rem}
+</style>
+</head><body>
+<div class="neb" style="--a:#7a8fb8"></div>
+<main>
+<a class="back" href="index.html" id="geri">← Vitrin</a>
+<div class="eye" id="eye">Qul Efsaneleri</div>
+<h1 id="h">Yürüyüşün</h1>
+<p class="hook" id="hook">Her olayın bir ardı vardır. Senin ardın, ziyaret ettiğin dünyaların çizdiği yoldur.</p>
+<div class="izw"><canvas id="cv" aria-label="Ziyaret edilen dünyaların yolu"></canvas><div id="izbos"></div></div>
+<div class="izs" id="izs"></div>
+<div class="izb"><button type="button" id="rp"></button><button type="button" id="pn"></button><a href="../galaksi/index.html" id="gl"></a></div>
+<p class="izn" id="izn"></p>
+</main>
+<footer>© HASAN GÜLER · QUL EFSANELERİ</footer>
+<script>
+(function(){
+var D=document,EN=false,RM=false;try{EN=localStorage.getItem('qlang')==='en'}catch(e){}try{RM=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+var T=function(a,b){return EN?b:a};
+function get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+function $(i){return D.getElementById(i)}
+$('geri').textContent=T('← Vitrin','← Showcase');$('h').textContent=T('Yürüyüşün','Your walk');
+$('hook').textContent=T('Her olayın bir ardı vardır. Senin ardın, ziyaret ettiğin dünyaların çizdiği yoldur.','Every event has a cause. Yours is the path your visited worlds draw.');
+$('rp').textContent=T('Yeniden oynat','Replay');$('pn').textContent=T('Kart olarak indir','Save as card');$('gl').textContent=T('Haritada devam et','Continue on the map');
+$('izn').textContent=T('Bu iz yalnızca bu tarayıcıda saklanır; sunucuya hiçbir şey gitmez, çerez ve izleme yoktur.','This trace stays in this browser only; nothing is sent anywhere, no cookies, no tracking.');
+var s=D.createElement('script');s.src='../tv/veri.js';s.onload=go;s.onerror=function(){$('izbos').style.display='flex';$('izbos').textContent=T('Veri yüklenemedi.','Could not load data.')};D.head.appendChild(s);
+function go(){
+ var V=window.TV,G={},PG={},PT={},i;V.g.forEach(function(g){G[g[0]]=g});V.p.forEach(function(p){PG[p[0]]=p[4];PT[p[0]]=p[1]});
+ var L=get('qlog')||{},keys=Object.keys(L).filter(function(k){return PG[k]&&G[PG[k]]}).sort(function(a,b){return (L[a].last||0)-(L[b].last||0)});
+ var Y=get('qyol')||{},kit=(Y.kitap||[]).length,gset={};keys.forEach(function(k){gset[PG[k]]=1});
+ var tot=V.p.length-2,ng=Object.keys(gset).length;
+ $('izs').innerHTML='<div><b>'+Math.min(keys.length,tot)+'</b>'+T('dünya','worlds')+' / '+tot+'</div><div><b>'+ng+'</b>'+T('galaksi','galaxies')+' / '+V.g.length+'</div><div><b>'+kit+'</b>'+T('kitap kapısı','book doors')+' / '+V.k.length+'</div>';
+ if(!keys.length){$('izbos').style.display='flex';$('izbos').textContent=T('Henüz yürümedin. Haritada bir dünyaya dokun; izin burada belirecek.','You have not walked yet. Touch a world on the map; your trace will appear here.')}
+ var minx=1e9,maxx=-1e9,miny=1e9,maxy=-1e9;V.g.forEach(function(g){minx=Math.min(minx,g[2]);maxx=Math.max(maxx,g[2]);miny=Math.min(miny,g[3]);maxy=Math.max(maxy,g[3])});
+ /* harita dikey uzun: y'yi yatay, x'i dikey kullan */
+ function pt(g,w,h,pad){return[pad+(g[3]-miny)/(maxy-miny||1)*(w-2*pad),pad+(g[2]-minx)/(maxx-minx||1)*(h-2*pad)]}
+ function draw(x,w,h,prog,card){
+  if(!card)x.clearRect(0,0,w,h);var pad=card?70:36,i,g,p,n=keys.length;
+  V.g.forEach(function(g){p=pt(g,w,h,pad);var lit=gset[g[0]];x.fillStyle='rgba('+g[5]+','+(lit?.95:.22)+')';var r=lit?(card?4.2:3):(card?1.8:1.3);x.beginPath();x.arc(p[0],p[1],r,0,6.2832);x.fill();
+   if(lit){var gr=x.createRadialGradient(p[0],p[1],0,p[0],p[1],card?26:18);gr.addColorStop(0,'rgba('+g[5]+',.45)');gr.addColorStop(1,'rgba('+g[5]+',0)');x.fillStyle=gr;x.fillRect(p[0]-30,p[1]-30,60,60)}});
+  if(!n)return;var pts=keys.map(function(k){return pt(G[PG[k]],w,h,pad)}),upto=prog*(n-1),j;
+  x.lineWidth=card?2:1.2;
+  for(j=0;j<n-1&&j<upto+1;j++){var a=pts[j],b=pts[j+1],f=Math.min(1,upto-j);if(f<=0)break;var e=[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];
+   var gr2=x.createLinearGradient(a[0],a[1],b[0],b[1]);gr2.addColorStop(0,'rgba(232,184,75,.15)');gr2.addColorStop(1,'rgba(255,241,196,.8)');x.strokeStyle=gr2;x.beginPath();x.moveTo(a[0],a[1]);
+   x.quadraticCurveTo((a[0]+e[0])/2,(a[1]+e[1])/2-Math.abs(b[0]-a[0])*.12,e[0],e[1]);x.stroke()}
+  var hd=pts[Math.min(n-1,Math.floor(upto+.0001))],hf=upto-Math.floor(upto);if(upto<n-1){var nx=pts[Math.floor(upto)+1];hd=[hd[0]+(nx[0]-hd[0])*hf,hd[1]+(nx[1]-hd[1])*hf]}else hd=pts[n-1];
+  var hg=x.createRadialGradient(hd[0],hd[1],0,hd[0],hd[1],card?30:20);hg.addColorStop(0,'rgba(255,248,220,.95)');hg.addColorStop(1,'rgba(232,184,75,0)');x.fillStyle=hg;x.fillRect(hd[0]-40,hd[1]-40,80,80)}
+ var cv=$('cv'),cx=cv.getContext('2d'),raf=0;
+ function fit(){var r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0);return[r.width,r.height]}
+ function play(){var sz=fit(),t0=performance.now(),DUR=RM?1:Math.min(9000,1800+keys.length*260);if(raf)cancelAnimationFrame(raf);
+  (function f(now){var t=Math.min(1,(now-t0)/DUR);t=t*t*(3-2*t);draw(cx,sz[0],sz[1],t,false);if(now-t0<DUR)raf=requestAnimationFrame(f)})(t0)}
+ $('rp').onclick=play;addEventListener('resize',function(){var sz=fit();draw(cx,sz[0],sz[1],1,false)});
+ $('pn').onclick=function(){var c=D.createElement('canvas');c.width=1200;c.height=630;var x=c.getContext('2d');
+  x.fillStyle='#05050a';x.fillRect(0,0,1200,630);var bg=x.createRadialGradient(600,330,0,600,330,700);bg.addColorStop(0,'#15121d');bg.addColorStop(1,'#05050a');x.fillStyle=bg;x.fillRect(0,0,1200,630);
+  x.save();x.translate(0,60);draw(x,1200,470,1,true);x.restore();
+  x.textBaseline='alphabetic';x.fillStyle='#e8b84b';x.font='400 44px Georgia,serif';x.fillText(T('Yürüyüşüm','My walk'),60,92);
+  x.fillStyle='#8f8570';x.font='400 18px Georgia,serif';x.fillText('QUL EFSANELERİ',62,124);
+  x.fillStyle='#d8c9a8';x.font='400 26px Georgia,serif';x.fillText(Math.min(keys.length,tot)+' / '+tot+T(' dünya',' worlds')+'  ·  '+ng+T(' galaksi',' galaxies')+'  ·  '+kit+T(' kitap kapısı',' book doors'),60,580);
+  x.fillStyle='#8f8570';x.font='italic 20px Georgia,serif';x.textAlign='right';x.fillText(T('Her olayın bir ardı vardır.','Every event has a cause.'),1140,580);
+  c.toBlob(function(b){var a=D.createElement('a');a.href=URL.createObjectURL(b);a.download='yuruyus.png';D.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)},'image/png')};
+ play();
+}
+})();
+</script><script src="efekt.js?v=ede328ac7c" defer></script><script src="derin.js?v=ede328ac7c" defer></script></body></html>

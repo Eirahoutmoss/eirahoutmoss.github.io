@@ -46,8 +46,11 @@ D.addEventListener('click',function(e){
 
 /* 3) yazı silmesi (yazı efekti): alt başlık, giriş, kanca cümle, durum satırları */
 if(!RM){
-  var wio=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('qwgo');wio.unobserve(en.target)}})},{threshold:.2});
-  D.querySelectorAll('.eye,.hook,.sub,.durum,.step').forEach(function(el,i){el.classList.add('qw');el.style.animationDelay=(i%4*.12)+'s';wio.observe(el)});
+  /* clip-path'li öğe IntersectionObserver'da görünmez sayılabildiği için konum denetimi (kaydırma/yeniden boyutlama) */
+  var qws=[].slice.call(D.querySelectorAll('.eye,.hook,.sub,.durum,.step')),qwt=0;
+  qws.forEach(function(el,i){el.classList.add('qw');el.style.animationDelay=(i%4*.12)+'s'});
+  function qwchk(){qwt=0;qws=qws.filter(function(el){var r=el.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight*.92){el.classList.add('qwgo');return false}return true})}
+  addEventListener('scroll',function(){if(!qwt&&qws.length)qwt=requestAnimationFrame(qwchk)},{passive:true});addEventListener('resize',qwchk);setTimeout(qwchk,50);
 }
 
 /* 4) imleç ışığı + kart eğimi (yalnız ince imleç) */
@@ -165,7 +168,7 @@ function panel(){
   var base=1,sum=base+ok+w,all=base+tot+95;   // ilk adım ("yolculuğa başladın") baştan sayılır
   h+='<div class="pb" role="progressbar" aria-valuemin="0" aria-valuemax="'+all+'" aria-valuenow="'+sum+'"><i style="width:'+Math.round(sum/all*100)+'%"></i></div>'
    +'<div class="r1">'+T('Bıraktığın iz: ','Your trace: ')+'<b>'+sum+' / '+all+'</b> · '+ok+' / '+tot+T(' kitap kapısı',' book doors')+' · '+w+' / 95'+T(' dünya',' worlds')+'</div>'
-   +'<div class="r1"><a href="zaman.html">'+T('Evren Zaman Çizgisi','Universe timeline')+'</a></div>'
+   +'<div class="r1"><a href="tur.html">'+T('Turlar','Tours')+'</a> · <a href="notlar.html">'+T('Not defteri','Notebook')+'</a> · <a href="iz.html">'+T('Yürüyüşün haritası','Your walk, mapped')+'</a> · <a href="zaman.html">'+T('Evren Zaman Çizgisi','Universe timeline')+'</a></div>'
    +'<small>'+T('Bu iz yalnızca bu tarayıcıda saklanır; çerez ve izleme yoktur.','This trace stays in this browser only; no cookies, no tracking.')+(has?' <button id="qyr">'+T('Sıfırla','Reset')+'</button>':'')+'</small>';
   sec.innerHTML=h;var ref=D.getElementById('kitaplar');ref.parentNode.insertBefore(sec,ref);
   var a=D.getElementById('qyn');if(a)a.addEventListener('click',function(e){e.preventDefault();gate()});
@@ -198,7 +201,7 @@ function add(c){var d=D.createElement('div');d.className=c;d.setAttribute('aria-
 add('qvg');if(!LOW)add('qgr');
 /* ---- palet ---- */
 var fold=function(s){return String(s||'').toLocaleLowerCase('tr').replace(/ı/g,'i').replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ö/g,'o').replace(/ç/g,'c').replace(/[âäà]/g,'a').replace(/[îï]/g,'i').replace(/û/g,'u')};
-var PAGES=[['index.html','Vitrin','Showcase'],['zaman.html','Evren Zaman Çizgisi','Universe timeline'],['frekans.html','Titreşim ve Şekil','Vibration and form'],['kavramlar.html','Kavramlar','Concepts'],['atlas.html','Atlas','Atlas'],['yapimcilar.html','Yapımcılar ve Senaristler','Producers and writers']];
+var PAGES=[['index.html','Vitrin','Showcase'],['zaman.html','Evren Zaman Çizgisi','Universe timeline'],['iz.html','Yürüyüşün haritası','Your walk, mapped'],['tur.html','Seçmeli Turlar','Guided tours'],['notlar.html','Not Defteri','Notebook'],['frekans.html','Titreşim ve Şekil','Vibration and form'],['kavramlar.html','Kavramlar','Concepts'],['atlas.html','Atlas','Atlas'],['yapimcilar.html','Yapımcılar ve Senaristler','Producers and writers']];
 var IDX=null,loading=false,box,inp,ul,sel=0,cur=[];
 function build(){var X=[],i;
   PAGES.forEach(function(p){X.push({t:T(p[1],p[2]),k:T('sayfa','page'),u:p[0]})});
