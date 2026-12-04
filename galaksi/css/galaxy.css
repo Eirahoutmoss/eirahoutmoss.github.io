@@ -364,3 +364,15 @@ body.sinif #panel{font-size:1.18em}body.sinif #tools button,body.sinif .hudc inp
 
 /* gömülü mod (?embed=1): arayüz üst sayfada; yalnız 3B harita kalır */
 .embed .hud,.embed .hudr,.embed .hudc,.embed #tools,.embed #chips,.embed #where,.embed #dist,.embed #zaman,.embed #drift,.embed #driftx,.embed #qver,.embed #title,.embed #hush,.embed #carec,.embed #bt,.embed #bb{display:none!important}.embed body,.embed html{background:transparent}
+
+/* Öngörü: gidilmemiş gezegen bulanık ihtimal olarak görünür, ziyaretle netleşir */
+#ongoru{position:fixed;z-index:60;width:228px;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .45s,transform .45s;background:rgba(8,8,16,.82);border:1px solid rgba(232,196,106,.3);border-radius:10px;padding:8px;backdrop-filter:blur(6px);font-family:Georgia,serif}
+#ongoru.on{opacity:1;transform:none}
+#ongoru .og-i{height:118px;border-radius:6px;background-size:cover;background-position:center;filter:blur(15px) saturate(.45) brightness(.8);transform:scale(1.15);overflow:hidden;clip-path:inset(0 round 6px)}
+#ongoru small{display:block;margin:7px 2px 2px;color:#e8c46a;letter-spacing:.2em;text-transform:uppercase;font-size:10px}
+#ongoru i{display:block;margin:0 2px;color:#b9ae94;font-size:12px;line-height:1.45}
+#ogt{position:fixed;left:50%;bottom:34px;transform:translate(-50%,10px);z-index:70;max-width:86vw;padding:9px 18px;border-radius:999px;background:rgba(10,10,18,.88);border:1px solid rgba(232,196,106,.35);color:#e8dcc0;font:italic 13px Georgia,serif;opacity:0;transition:opacity .5s,transform .5s;pointer-events:none}
+#ogt.on{opacity:1;transform:translate(-50%,0)}
+@keyframes ognet{from{filter:blur(16px) saturate(.4) brightness(.8)}to{filter:none}}
+#img.og-net{animation:ognet 1.6s ease-out both}
+@media (prefers-reduced-motion:reduce){#img.og-net{animation:none}#ongoru,#ogt{transition:none}}

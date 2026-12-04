@@ -81,7 +81,7 @@ a.cta:hover{background:var(--g);color:var(--v);box-shadow:0 0 50px #e8b84b66}a.c
 .faq summary::before{content:'+ ';color:var(--g)}.faq details[open] summary::before{content:'– '}
 .faq p{font-size:.92rem;color:#b9ad92;line-height:1.7;margin-top:.7rem}
 footer{position:relative;z-index:1;text-align:center;padding:4rem;color:var(--d);font-size:.7rem;letter-spacing:.3em}
-</style><script data-base="../galaksi/lang/" src="../i18n_sayfa.js?v=ac24d73837"></script></head><body>
+</style><script data-base="../galaksi/lang/" src="../i18n_sayfa.js?v=64ed471101"></script></head><body>
 <canvas id="sky"></canvas><div class="neb"></div>
 <div class="lb t"></div><div class="lb b"></div>
 <div class="top"><a data-i18n="site.yap.2" href="index.html">← Vitrin</a><span class="stamp" data-i18n="site.yap.3">Özel gösterim</span></div>
@@ -276,4 +276,4 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.targe
 document.querySelectorAll('.r').forEach(e=>io.observe(e));
 const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);const el=e.target,n=+el.dataset.n,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1600),v=Math.round(n*(1-Math.pow(1-k,3)));el.textContent=v;if(k<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});
 document.querySelectorAll('[data-n]').forEach(e=>co.observe(e));
-</script><script src="efekt.js?v=ac24d73837" defer></script><script src="derin.js?v=ac24d73837" defer></script></body></html>
+</script><script src="efekt.js?v=64ed471101" defer></script><script src="derin.js?v=64ed471101" defer></script></body></html>
