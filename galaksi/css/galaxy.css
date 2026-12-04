@@ -376,3 +376,13 @@ body.sinif #panel{font-size:1.18em}body.sinif #tools button,body.sinif .hudc inp
 @keyframes ognet{from{filter:blur(16px) saturate(.4) brightness(.8)}to{filter:none}}
 #img.og-net{animation:ognet 1.6s ease-out both}
 @media (prefers-reduced-motion:reduce){#img.og-net{animation:none}#ongoru,#ogt{transition:none}}
+
+/* Seraphis sistemi (Cognitus ikili yıldız görünümü) */
+#sis{position:fixed;inset:0;z-index:96;background:#03030a;opacity:0;transition:opacity .7s;font-family:Georgia,serif;color:#e8dcc0}
+#sis.on{opacity:1}#sis canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#sis .st{position:absolute;left:24px;top:22px;max-width:min(420px,70vw);pointer-events:none}#sis .st small{letter-spacing:.24em;text-transform:uppercase;font-size:10px;color:#9d927a}#sis .st h2{margin:4px 0 8px;font-weight:400;font-size:30px;color:#e8c46a}#sis .st p{margin:0;font-size:13px;line-height:1.55;color:#b9ae94}
+#sis .lb{position:absolute;left:0;top:0;font-size:12px;letter-spacing:.14em;color:#e8dcc0;text-shadow:0 0 6px #000;pointer-events:none;will-change:transform}
+#sis .bn{position:absolute;left:50%;top:78px;transform:translateX(-50%);padding:8px 18px;border-radius:999px;background:rgba(10,10,18,.8);border:1px solid rgba(232,196,106,.4);font:italic 13px Georgia,serif;opacity:0;transition:opacity .5s;pointer-events:none}#sis .bn.on{opacity:1}
+#sis .ct{position:absolute;left:24px;bottom:30px;display:flex;gap:16px;align-items:center;font-size:12px;color:#b9ae94}#sis .ct input{margin-left:8px;vertical-align:middle;accent-color:#e8c46a}
+#sis .x{position:absolute;right:20px;top:18px;width:36px;height:36px;border-radius:50%;background:rgba(20,17,13,.8);color:#e8c46a;border:1px solid #6b5d42;cursor:pointer;font-size:14px}
+#sis em{position:absolute;right:24px;bottom:30px;max-width:min(420px,48vw);font-size:11px;color:#8f8570;text-align:right}

@@ -52,13 +52,13 @@ var ln=D.createElement('div');ln.id='gline';ln.innerHTML='<i></i>';
 if(h1)h1.insertAdjacentElement('afterend',story);story.insertAdjacentElement('afterend',ln);
 gate.classList.add('gw');
 var fr=D.getElementById('fr'),loaded=!fr;if(fr)fr.addEventListener('load',function(){loaded=true});
-var bar=ln.firstChild,t=0,done=false,TOT=RM?0:(seen?1400:4300),T0=performance.now(),idx=-1,cur=0;
+var bar=ln.firstChild,t=0,done=false,HOLD=1500,DELAY=500,TOT=RM?0:(seen?1400:DELAY+HOLD*4+700),el=0,lastT=0,idx=-1,cur=0;
 function reveal(){if(done)return;done=true;gate.classList.add('gr');bar.style.transform='scaleX(1)';story.querySelectorAll('span').forEach(function(s){s.classList.remove('on')});story.lastChild.classList.add('on');try{sessionStorage.setItem('qgs','1')}catch(e){}if(sk&&sk.parentNode)sk.parentNode.removeChild(sk);var b=D.getElementById('gm');if(b&&b.focus&&!('ontouchstart' in window))try{b.focus({preventScroll:true})}catch(e){}}
-function tick(now){if(done||!D.getElementById('gate'))return;try{if(fr&&fr.contentDocument&&fr.contentDocument.readyState==='complete'&&fr.contentDocument.body)loaded=true}catch(e){}var p=Math.min(1,(now-T0)/TOT);if(!loaded)p=Math.min(p,.92);cur+=(p-cur)*.2;bar.style.transform='scaleX('+cur.toFixed(3)+')';
- var k=Math.min(3,Math.floor(p*4.2));if(!seen&&k!==idx&&p<1){idx=k;var ss=story.querySelectorAll('span');for(var i=0;i<ss.length;i++)ss[i].classList.toggle('on',i===k)}
+function tick(now){if(done||!D.getElementById('gate'))return;try{if(fr&&fr.contentDocument&&fr.contentDocument.readyState==='complete'&&fr.contentDocument.body)loaded=true}catch(e){}var dt=lastT?Math.min(now-lastT,40):0;lastT=now;el+=dt;var p=Math.min(1,el/TOT);if(!loaded)p=Math.min(p,.92);cur+=(p-cur)*.2;bar.style.transform='scaleX('+cur.toFixed(3)+')';
+ var k=Math.min(3,Math.floor(Math.max(0,el-DELAY)/HOLD));if(!seen&&k!==idx&&p<1){idx=k;var ss=story.querySelectorAll('span');for(var i=0;i<ss.length;i++)ss[i].classList.toggle('on',i===k)}
  if(p>=1&&loaded)reveal();else requestAnimationFrame(tick)}
 if(TOT===0)reveal();else requestAnimationFrame(tick);
-setTimeout(reveal,9000);   // güvenlik: ağ yavaşsa da düğmeler gelsin
+setTimeout(reveal,16000);   // güvenlik: ağ yavaşsa da düğmeler gelsin
 var sk=D.createElement('button');sk.id='gskip';sk.type='button';sk.textContent=T('Atla','Skip');sk.onclick=reveal;if(!RM&&TOT>0)gate.appendChild(sk);
 function any(e){if(!done&&(e.type!=='keydown'||['Shift','Control','Alt','Meta','Tab'].indexOf(e.key)<0))reveal()}
 gate.addEventListener('pointerdown',function(e){if(e.target.closest&&e.target.closest('button#gm,button#gs'))return;any(e)});
