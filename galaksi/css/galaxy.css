@@ -386,3 +386,12 @@ body.sinif #panel{font-size:1.18em}body.sinif #tools button,body.sinif .hudc inp
 #sis .ct{position:absolute;left:24px;bottom:30px;display:flex;gap:16px;align-items:center;font-size:12px;color:#b9ae94}#sis .ct input{margin-left:8px;vertical-align:middle;accent-color:#e8c46a}
 #sis .x{position:absolute;right:20px;top:18px;width:36px;height:36px;border-radius:50%;background:rgba(20,17,13,.8);color:#e8c46a;border:1px solid #6b5d42;cursor:pointer;font-size:14px}
 #sis em{position:absolute;right:24px;bottom:30px;max-width:min(420px,48vw);font-size:11px;color:#8f8570;text-align:right}
+#yld{position:fixed;inset:0;z-index:97;background:#02020a;opacity:0;transition:opacity .6s;font-family:Georgia,serif;color:#e8dcc0}
+#yld.on{opacity:1}#yld canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#yld .st{position:absolute;left:24px;top:22px;max-width:min(430px,72vw);pointer-events:none;text-shadow:0 0 8px #000}#yld .st small{letter-spacing:.24em;text-transform:uppercase;color:#c9a65a;font-size:11px}#yld h2{margin:.2em 0 .35em;font-weight:400;font-size:26px;color:#f1e4c0}#yld .st p{margin:0 0 .6em;font-size:13.5px;line-height:1.55;color:#cfc4a8}
+#yld ul{list-style:none;margin:0;padding:0;font-size:12px;line-height:1.7;color:#b9ae94}#yld li b{display:inline-block;min-width:112px;font-weight:400;color:#8f8570}
+#yld .ch{position:absolute;left:0;right:0;bottom:22px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:0 70px}#yld .ch button{background:rgba(20,17,13,.78);color:#d9cba6;border:1px solid #4a4130;border-radius:999px;padding:7px 15px;font:12px Georgia,serif;cursor:pointer}#yld .ch button.on,#yld .ch button:hover{border-color:#e8c46a;color:#f6e7b8}
+#yld .sp{position:absolute;right:24px;bottom:74px;font-size:12px;color:#b9ae94}#yld .sp[hidden]{display:none}#yld .sp input{margin-left:10px;vertical-align:middle}
+#yld .hn{position:absolute;right:24px;top:64px;font-size:11px;color:#8f8570;letter-spacing:.06em}
+#yld .x{position:absolute;right:20px;top:18px;width:36px;height:36px;border-radius:50%;background:rgba(20,17,13,.8);color:#e8c46a;border:1px solid #4a4130;cursor:pointer;font-size:15px}
+@media(max-width:640px){#yld .ch{padding:0 12px}#yld h2{font-size:21px}#yld .hn{display:none}}
