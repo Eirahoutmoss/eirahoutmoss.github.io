@@ -114,4 +114,4 @@ $('exm').onclick=function(){var md='# '+T('Qul Efsaneleri · Notlarım','Qul Efs
 $('imf').addEventListener('change',function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var a=JSON.parse(r.result);if(!a||!a.push)throw 0;var ids={};N.forEach(function(n){ids[n.id]=1});var c=0;a.forEach(function(n){if(n&&n.id&&typeof n.x==='string'&&!ids[n.id]){N.push({id:String(n.id),t:+n.t||Date.now(),k:String(n.k||''),a:String(n.a||''),q:String(n.q||''),x:n.x});c++}});N.sort(function(p,q){return q.t-p.t});save(N);render();alert(T(c+' not eklendi.',c+' notes added.'))}catch(e){alert(T('Dosya okunamadı.','Could not read file.'))}};r.readAsText(f)});
 render();
 })();
-</script><script src="efekt.js?v=7502fe1585" defer></script><script src="derin.js?v=7502fe1585" defer></script></body></html>
+</script><script src="efekt.js?v=6b9b65ffd0" defer></script><script src="derin.js?v=6b9b65ffd0" defer></script></body></html>
