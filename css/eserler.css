@@ -1,0 +1,13 @@
+.es{padding:28px clamp(18px,4vw,56px) 60px;background:radial-gradient(70% 40% at 50% 0%,#1d1812,var(--ink));min-height:calc(100vh - var(--ust))}
+.es header h1{font:900 clamp(56px,9vw,128px)/.9 var(--d);text-transform:uppercase}.es header .mono{color:var(--mute)}
+.es section{margin-top:34px}.es h2{color:var(--mute);font-weight:500;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:18px}
+.raf{display:flex;align-items:flex-end;gap:4px;height:440px;border-bottom:2px solid var(--paper);padding-bottom:0;overflow:hidden}
+.cl{flex:0 0 46px;position:relative;cursor:pointer;border:1px solid rgba(242,233,216,.35);border-bottom:0;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 85%,#000),color-mix(in srgb,var(--c) 45%,#000));color:#15110d;transition:flex-basis .25s cubic-bezier(.2,.7,.2,1),filter .2s;clip-path:polygon(0 8px,50% 0,100% 8px,100% 100%,0 100%)}
+.cl b{position:absolute;left:50%;top:22px;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);font:900 20px/1 var(--d);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;color:#15110d}
+.cl i{position:absolute;bottom:10px;left:0;right:0;text-align:center;font:500 10px var(--m);font-style:normal;color:#15110d;opacity:.7}
+.cl.on{filter:brightness(1.25) saturate(1.1)}
+.ayr{margin-top:18px;border-top:1px solid var(--paper);padding-top:14px;min-height:96px}.ayr h3{font:900 clamp(28px,3.6vw,48px)/.95 var(--d);text-transform:uppercase}.ayr .mono{color:var(--mute)}.ayr p{font:400 18px/1.55 var(--t);color:#d9cdb6;max-width:62ch;margin-top:10px}
+.nes{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.nes article{border:1px solid var(--line);padding:22px 22px 20px;background:var(--ink2);clip-path:polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,28px 100%,0 calc(100% - 28px));transition:border-color .2s,background .2s}
+.nes article:hover{background:#241d15}
+.nes h3{font:900 28px/1 var(--d);text-transform:uppercase;margin-bottom:6px}.nes .mono{color:var(--ac);font-size:11px}.nes p{font:400 17px/1.5 var(--t);color:#d9cdb6;margin-top:10px}
